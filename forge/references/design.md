@@ -79,10 +79,10 @@ category and `file:line`; never restate the convention text.
 ## Apply active decisions
 
 Read the Decisions log in `state.md`. Every active decision must be either applied or
-explicitly superseded with a reason. For each `AD-NN` decision: either reference it in `design.md`'s
-Decisions section, or append a superseding row in `state.md` (with a reason). Record
-new architectural decisions back into the Decisions log, or use `/create-adr` if one
-deserves a standalone record.
+explicitly superseded with a reason. For each `AD-NN` decision: either reference it in
+`design.md`'s Decisions section, or append a superseding row in `state.md` (with a
+reason). Record new architectural decisions back into the Decisions log, or use
+`/create-adr` if one deserves a standalone record.
 
 ## Critical sections (include when applicable)
 

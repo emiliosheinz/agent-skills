@@ -296,28 +296,83 @@ tiers, pick the lower; a failed gate promotes it only after rule 6 classifies th
    **Classify the failure before each retry**, and record its kind with the cycle in the
    task's or stage's evidence. A retry that changes nothing about the cause repeats it.
    - *Decision error* (wrong approach, wrong reading of an AC, a plan that cannot work):
-     revise the plan or ask. More effort or a stronger model makes the same choice.
+     step back, per rule 8. More effort or a stronger model makes the same choice.
    - *Shallow reasoning* (a missed case, an edge the code skipped): raise the effort.
    - *Anything else*, once those two are ruled out: move to a stronger model tier.
 7. A failure the fix did not cause — one that predates the check's first failing run, or
    one in a path the fix cannot affect — spends no cycle and does not loop: record it,
    then stop and report. A cap never justifies weakening a check.
 
+### Step back
+
+8. **When the work stops converging, stop and question the approach.** A retry treats one
+   failure; a step back asks what keeps producing them. It is a judgement, not a trigger,
+   and it applies in every phase, to a draft as much as to code, with or without a failing
+   check. Most complications need none: a targeted fix is often still the right answer.
+
+   **Signals.** Any one is a reason to look, and none is an order to restart:
+   - a fix that patches an earlier fix, or a workaround for a problem this change's own
+     approach created;
+   - fixing one failure brings another back, or a finding returns after `applied`;
+   - branches and special cases pile up for inputs no AC or edge case says occur;
+   - the code a case needs is out of proportion to how likely or how costly the case is;
+   - the work bends an established abstraction, or routes around a limitation of one;
+   - an assumption in the spec, design or plan does not hold against the actual code.
+
+   Rule 6's classification weighs them before every retry, and each playbook names the
+   moments of its own where no check has failed.
+
+   **When one holds, make no further fix until you have:**
+   1. traced the problem to its origin: this task's or this draft's approach, committed
+      work of this change, a plan or design decision, a requirement, or code that was
+      already there;
+   2. asked whether the problem is inherent to the requirement or an artifact of the path
+      taken, and named the alternative under which it would not exist;
+   3. re-read the ACs the work traces to. A case that no AC, edge case, done-when, design
+      decision or observed convention requires is drift: remove its handling instead of
+      repairing it. That never removes or weakens a test that maps to an AC
+      (`references/execute.md` → *Test integrity*), nor validation at a trust boundary;
+   4. weighed that alternative against one more targeted fix, and taken the simplest sound
+      one. Work already done is no reason to keep an approach, and neither is a decision
+      or a structure that was only there first.
+
+   This is thinking, not paperwork: the steps produce no artifact beyond the record below.
+
+   **Route by origin.** A step back adds no mechanism and no budget of its own:
+
+   | Origin | Outcome |
+   |--------|---------|
+   | Nothing deeper: the targeted fix is right | Continue. The retry runs as rule 6 says. |
+   | This task's uncommitted approach, or a draft's | Redo it the simpler way, inside the task's plan row and the design: discard only the task's own `files`, never with a tree-wide restore or clean, or rewrite the draft's section. The check's budget continues, and a spent budget ends as it always does. A replacement that departs from the plan or the design is the next row. |
+   | Committed work of this change, the plan, the design or the spec | Stop patching below it. Name the origin: a task ID, a Decisions row, or a line of the artifact. With none to name, the origin is this task. Record it in `## Open findings`, set the task back to `pending` without the patches made below the origin, and write Handoff with `Next: /forge fix`, which lifts the correction to that layer and cascades down (`references/fix.md`). Inside `fix`, lift to that layer directly. |
+   | Code or architecture this change did not write | Neither this change's to redesign unasked (`references/execute.md` → *Scope guardrail*) nor a constraint to bend around in silence. Stop and ask: state what working around it costs, the smallest change to the existing code that would remove the need, and a recommendation. Only when the workaround is cheap, work within it and record a DESIGN-GAP for the improvement. A DESIGN-GAP never closes a red check. |
+
+   **Record it.** A step back that changes the approach appends a Decisions row tagged
+   `[step-back]`: the signal, the origin, what was discarded and what replaces it. One
+   that keeps the approach needs no record beyond the failure kind rule 6 already asks for.
+
+   An implementer subagent never discards work or re-plans. It stops and returns the
+   signal and the origin it suspects as a blocker, and the main agent steps back.
+
+   Under the conductor, the last two rows are decision points (`references/decide.md` →
+   *Dispositions*, H18 and H16), and work set aside is parked per `references/auto.md` →
+   *Park*.
+
 ### Hand-off
 
-8. Each phase finishes, reports, and **recommends the next verb** — it never runs the
+9. Each phase finishes, reports, and **recommends the next verb** — it never runs the
    next phase. The one documented exception is `fix`: for a *contained* correction it
    re-aligns the artifacts and runs the code delta end-to-end in the same invocation
    (see `references/fix.md`); a larger correction still only recommends the phase chain.
    Under the conductor, the chain runs phase to phase per `references/auto.md` → *Driving
    the chain*.
-9. **Approval is local.** Approving a spec, a design or a plan never authorises a remote
-   action. Push, deploy, or run a production migration only on the user's explicit request
-   for that action.
-10. `/create-rfc` and `/create-adr` are separate skills. Use `/create-rfc` when a decision
-   is **still open and binds someone outside this change** — a one-way door per
-   `state.md`'s verdict, a contract another consumer already depends on, or an assumption
-   `spec.md` flagged as spec-invalidating if wrong. Use `/create-adr` once such a decision
-   is **settled**, so the next reader finds the reasoning instead of re-deriving it. A
-   decision this change can settle on its own belongs in `state.md`'s Decisions. Reach for
-   either at any point in the flow.
+10. **Approval is local.** Approving a spec, a design or a plan never authorises a remote
+    action. Push, deploy, or run a production migration only on the user's explicit request
+    for that action.
+11. `/create-rfc` and `/create-adr` are separate skills. Use `/create-rfc` when a decision
+    is **still open and binds someone outside this change** — a one-way door per
+    `state.md`'s verdict, a contract another consumer already depends on, or an assumption
+    `spec.md` flagged as spec-invalidating if wrong. Use `/create-adr` once such a decision
+    is **settled**, so the next reader finds the reasoning instead of re-deriving it. A
+    decision this change can settle on its own belongs in `state.md`'s Decisions. Reach for
+    either at any point in the flow.

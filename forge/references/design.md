@@ -118,6 +118,12 @@ it: check the codebase, then docs, then the web (`WebFetch` / `WebSearch` when
 available). Don't design around an assumed API. **A needed fact none of those confirm is
 never invented:** record it as an explicit uncertainty in `design.md` and surface it.
 
+## Step back when the design fights the code
+
+A design that needs an adapter, a flag or a special case for each thing the scan found is
+working around its own approach, or around an existing structure. Question the approach
+before detailing it further (`SKILL.md` → *Step back*).
+
 ## Review the design adversarially
 
 Before writing the final design, draft it and hand the draft to independent reviewer

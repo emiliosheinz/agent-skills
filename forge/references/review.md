@@ -109,6 +109,9 @@ Then work the list top-down:
   architecture decision — not a mechanical tightening — goes to the user via
   `AskUserQuestion` with a recommended default. Do not silently pick a side on something
   only the user can decide.
+- **Step back when findings recur.** A finding that returns after its fix, or fixes that
+  keep adding qualifiers and special cases to the draft, points at the approach the draft
+  took and not at its wording (`SKILL.md` → *Step back*).
 - **Never weaken a check to pass** (`SKILL.md` rule 7): widening an AC or deleting a
   requirement to clear a finding is weakening. Record the finding and surface it.
 

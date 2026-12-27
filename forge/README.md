@@ -84,6 +84,11 @@ user deserves more scrutiny than a sixty-file rename.
   (2) static analysis — typecheck, lint and format, (3) structure, (4) spec coverage and
   (for complex changes or a one-way door) (5) mutation testing. Each stage gets at most
   three fix cycles, then the work stops and escalates rather than looping.
+- **It steps back when fixes stop converging.** A patch on a patch, a regression that
+  keeps returning, or special cases piling up for inputs nobody asked about make forge
+  trace the problem to its origin and question the approach. It discards work rather
+  than build on a flawed one, and sends a cause in the plan, design or spec back to that
+  layer.
 - **UI changes get looked at.** On a change that alters a screen, `execute` adds
   **the look**: a fresh subagent drives the running app against a reference screen and
   grades what it sees. For a new screen with no design to follow, `specify` first

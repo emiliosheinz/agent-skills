@@ -138,6 +138,8 @@ batches — `execute` runs it in the main agent.
 
 A failing item goes back to the task list, for **at most 3 cycles** (`SKILL.md` →
 *Retries*). Then stop and report the failing items; do not present the plan as validated.
+A task list that will not go atomic or acyclic usually has its cause in the design: step
+back (`SKILL.md` → *Step back*) before reshuffling it again.
 
 ## Risks
 

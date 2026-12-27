@@ -38,6 +38,7 @@ prompt that uses these terms names this file.
 | **look list** | at most five manual checks a person can run in about two minutes, given at Finish on a screen phase | `ui.md` → *Finish: the look list* |
 | **cycle** | one fix plus one re-run of the check that failed; every retry against a check stops at 3 | `SKILL.md` → *Retries* |
 | **stage** | one step of the verifier order with its own budget of 3 cycles; verifiers 1 and 2 together are one stage | `verification.md` → *Run order and progression* |
+| **step back** | stopping a run of fixes to trace the problem to its origin and question the approach; it routes by origin and adds no budget of its own | `SKILL.md` → *Step back* |
 | **baseline** | the discovered test and static-analysis commands and their first result, recorded once per change | `execute.md` → *Baseline* |
 | **`Base:` / `Fix-base:`** | the sha a phase's review starts from, and the sha a `fix` invocation's review starts from | `execute.md` → *Run the phase*; `fix.md` → *2. Cascade* |
 | **structure verifier** | verifier 3: runs the catalogue and checks conventions and design against the phase's diff | `verification.md` → *The five verifiers* |

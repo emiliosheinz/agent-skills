@@ -129,7 +129,7 @@ Depth per phase:
 |-------|-------|----------|---------|
 | **specify** | Inline spec: Problem, Conventions observed, Request, 1–3 ACs; a one-way door adds Scope and Assumptions. Light domain map, no impact trace. | Full spec + impact trace + calibrated sweep | Full spec + impact trace with cross-repo/service ripples + full dimension sweep |
 | **design** | Skip | Code-reuse analysis, interfaces, verdicts, data models if any, error matrix, verification gates, risks, hard-to-reverse choices | + architecture diagram, alternatives, full risk register |
-| **plan** | Skip (one implicit phase with one implicit task) | 1–3 phases, one per integration boundary, with a parallelism assessment | Several dependency-ordered phases, sequencing, execution risks |
+| **plan** | Skip (one implicit phase with one implicit task) | 1–3 phases, each a vertical slice where it can be, with a parallelism assessment | Several dependency-ordered phases, sequencing, execution risks |
 | **execute** | Implement + the gate below | Per phase: implement + the gate below | Per phase: implement + the gate below |
 
 Gates per size. A plan phase's gate **is** its verifiers: there is no separate phase-gate

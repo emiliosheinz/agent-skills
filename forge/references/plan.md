@@ -36,9 +36,14 @@ Every gate command comes from one of those four sources, and the plan says which
 A **phase** is a coherent checkpoint: a set of tasks that are implemented and verified
 as a unit, its gate being the verifiers `execute` runs for this size, before the next
 phase starts. **Phases run in sequence; tasks within a phase
-run in parallel where it is safe to do so.** Order phases so each one builds on a
-working result from the phase before it — data layer before the service that uses it,
-the service before the endpoint that exposes it.
+run in parallel where it is safe to do so.**
+
+Prefer thin vertical slices: each phase cuts through every layer it needs and proves one
+or more ACs end to end, so its verifiers judge something a user could use. A layer-by-layer
+order leaves nothing working until the last phase and hides integration defects until then.
+Put foundational work first when many later tasks build on it, such as a schema migration
+or a shared contract, and say why in the phase goal. Judge each case; neither rule is a
+procedure.
 
 Each phase has:
 
@@ -50,10 +55,7 @@ Each phase has:
 
 - **standard** — 1 to 3 phases.
 - **complex** — several phases, ordered by dependency. Split a phase when its tasks
-  form two clearly separable checkpoints (e.g. "persistence layer" then "API surface").
-
-Heuristic: one phase per coherent integration boundary. If a task list crosses one
-boundary, that is a new phase.
+  form two slices that can each be verified on their own.
 
 ## Tasks
 

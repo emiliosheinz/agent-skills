@@ -242,7 +242,7 @@ With no effort dial, fold the intent into the tier.
   and review lenses and verifiers 3 and 4 at `complex`.
 
 A `quick` change should almost never dispatch a frontier subagent. When unsure between two
-tiers, pick the lower and let a failed gate promote it.
+tiers, pick the lower; a failed gate promotes it only after rule 6 classifies the failure.
 
 ## Universal rules (apply to every phase)
 
@@ -295,6 +295,13 @@ tiers, pick the lower and let a failed gate promote it.
    the check that failed, so a check gets its first run plus at most 3 re-runs. Each
    playbook names the exit. An interview or a scan gathers information rather than
    retrying a failed check, so it runs to its own stop condition instead.
+
+   **Classify the failure before each retry**, and record its kind with the cycle in the
+   task's or stage's evidence. A retry that changes nothing about the cause repeats it.
+   - *Decision error* (wrong approach, wrong reading of an AC, a plan that cannot work):
+     revise the plan or ask. More effort or a stronger model makes the same choice.
+   - *Shallow reasoning* (a missed case, an edge the code skipped): raise the effort.
+   - *Anything else*, once those two are ruled out: move to a stronger model tier.
 7. A failure the fix did not cause — one that predates the check's first failing run, or
    one in a path the fix cannot affect — spends no cycle and does not loop: record it,
    then stop and report. A cap never justifies weakening a check.

@@ -1,0 +1,36 @@
+name: Lint Skills
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check frontmatter and links
+        run: node .github/scripts/lint-skills.mjs
+
+      - name: Restore the Mermaid parser cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/xdg-cache/show-me
+          key: mermaid-validator-${{ runner.os }}-${{ hashFiles('show-me/scripts/validate-mermaid.mjs') }}
+
+      - name: Validate Mermaid diagrams
+        env:
+          XDG_CACHE_HOME: ${{ runner.temp }}/xdg-cache
+        run: |
+          # The validator reads a fenceless file as one raw diagram, so pass only fenced files.
+          if ! files=$(git grep -lE '^[[:space:]]*```+[[:space:]]*mermaid' -- '*.md'); then
+            echo "no Markdown file with a Mermaid fence found"
+            exit 1
+          fi
+          node show-me/scripts/validate-mermaid.mjs $files

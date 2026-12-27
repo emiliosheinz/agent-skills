@@ -112,6 +112,10 @@ recorded results.
      itself. On `Surface: none`, promote the surface first, as in *Run the verifiers*.
    - The subagent returns the files it changed and does **not** commit; you run its
      gates and commit.
+   - **Every implementer prompt says when to stop patching:** "If a fix has to patch your
+     earlier fix, or special cases pile up for inputs no AC names, stop. Return it as a
+     blocker with the origin you suspect. Do not keep patching and do not discard work."
+     The main agent then steps back (`SKILL.md` → *Step back*).
    - **Set each implementer's model tier and effort.** See `SKILL.md` → *Model & effort
      selection*.
    - The subagent returns a **compact summary**: paths changed, task-gate result
@@ -148,6 +152,8 @@ For each task:
      (`AC ID → file:line`), which is precisely why the code does not have to carry it.
    - Write only what the task needs: no anticipatory code, no single-use abstractions,
      no unrequested configurability, no error handling for impossible states.
+   - **A green gate does not mean the approach is sound.** Before writing a task's third
+     special case or workaround, weigh `SKILL.md` → *Step back*.
    - **Quick test-strength check.** If a plausible *wrong* implementation would still
      pass the test, the test is too weak. Strengthen it before moving on. This is the
      cheap stand-in for verifier 5, which only runs on complex changes or a one-way door.
@@ -220,6 +226,12 @@ If a verifier FAILs:
 **At most 3 fix → re-verify cycles per stage.** Each stage has its own budget. If a stage is
 still failing after 3, stop there and escalate to the user with the delta and what was
 tried.
+
+**A finding that returns after `applied`, or a fix that turns an earlier stage red, is a
+step-back signal** (`SKILL.md` → *Step back*), not only another cycle. Trace it to its
+origin before fixing it again. An origin in a committed task goes through `/forge fix`,
+which reopens the task and re-runs its verifiers, so no stage's pass outlives the code it
+covered.
 
 **Record each finding's disposition** — `applied`, `rejected(reason)`, or `reported`. A
 rejection with **no reason is a gap**. This is the detector for a finding that is raised in

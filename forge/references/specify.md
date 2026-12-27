@@ -314,6 +314,10 @@ primary). Then walk the systems list plus the matching surface list:
 The nine systems dimensions cover internals only. For a UI, CLI, or content feature,
 the visible-surface dimensions are exactly what users notice if you skip them.
 
+**Step back when the ACs stop converging.** ACs that keep multiplying for cases neither
+the interview nor the code raised, or that need exceptions to one another, point at how
+the request was framed and not at its coverage (`SKILL.md` → *Step back*).
+
 ### Part B closure gate
 
 Before writing the spec, confirm:

@@ -58,6 +58,11 @@ to an existing AC on a two-way door. A cosmetic skip **also skips verifier 3's f
 mode**. Either skip records a `gap-open` row in `state.md`'s `## Open findings`: "not
 reviewed" and "reviewed and clean" are different claims.
 
+**A correction to an earlier correction.** When this correction reverses or re-patches
+what a `[fix]` row in Decisions already corrected, step back before lifting (`SKILL.md` →
+*Step back*). A second patch in the same place usually means the last entry layer was
+chosen too low.
+
 ### 2. Cascade — re-align the affected slice, top-down
 
 From the true entry down, re-align each layer's *slice* (not a single thread — a spec

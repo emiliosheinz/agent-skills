@@ -30,7 +30,9 @@ so `specify`'s review step runs lens 4 and it reads the acceptance criteria gath
    cover that it doesn't?"* Given: the drafted `spec.md`, including its verbatim Request
    block, plus the Part A problem statement and codebase findings.
 2. **Testability** — every AC falsifiable, single interpretation, precise expected
-   value, in a well-formed form such as `WHEN/THEN/SHALL`, and settled by one run. Reject
+   value, and settled by one run. An AC that fits none of the five EARS patterns in
+   `specify.md` → *Requirements and acceptance criteria* is a Major finding; a breach of
+   its wording rule is a finding too. Reject
    "no error thrown" where a state/value is the real outcome, ACs with two readings, and
    outcomes with no measurable target. An enumerated set must let each member be proved.
    This is execute's spec-coverage verifier (`verification.md`) pulled forward — an AC that
@@ -107,9 +109,8 @@ Then work the list top-down:
   architecture decision — not a mechanical tightening — goes to the user via
   `AskUserQuestion` with a recommended default. Do not silently pick a side on something
   only the user can decide.
-- **Never loop forever or weaken a check to pass.** Widening an AC or deleting a
-  requirement just to clear a finding defeats the review — if a finding can't be resolved
-  cleanly, record it and surface it.
+- **Never weaken a check to pass** (`SKILL.md` rule 7): widening an AC or deleting a
+  requirement to clear a finding is weakening. Record the finding and surface it.
 
 A spec defect the review surfaces is logged to `state.md` Decisions. Fixes land in the
 artifact itself; the review leaves no separate file.
@@ -117,8 +118,7 @@ artifact itself; the review leaves no separate file.
 ## Graceful degradation (never fake a review)
 
 - **No subagents available:** the author runs each applicable lens inline, sequentially,
-  with fresh framing per lens — same discipline, one context. Working inline is fine for
-  a small change.
+  with fresh framing per lens — same discipline, one context.
 - **No spec (design run without one):** reviewer 1 traces coverage against the acceptance
   criteria gathered inline at design time, same structure.
 

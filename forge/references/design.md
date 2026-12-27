@@ -27,8 +27,6 @@ execute.
 
 **Exclude:** code snippets, CLI commands, framework syntax, file paths, tool config.
 
-The design must survive an implementation rewrite.
-
 ## What design covers
 
 1. **Architecture overview** — how components interact. Add a Mermaid diagram for
@@ -81,11 +79,10 @@ category and `file:line`; never restate the convention text.
 ## Apply active decisions
 
 Read the Decisions log in `state.md`. Every active decision must be either applied or
-explicitly superseded with a reason. Silently ignoring one creates hidden
-inconsistency. For each `AD-NN` decision: either reference it in `design.md`'s
-Decisions section, or append a superseding row in `state.md` (with a reason). Record
-new architectural decisions back into the Decisions log, or use `/create-adr` if one
-deserves a standalone record.
+explicitly superseded with a reason. For each `AD-NN` decision: either reference it in
+`design.md`'s Decisions section, or append a superseding row in `state.md` (with a
+reason). Record new architectural decisions back into the Decisions log, or use
+`/create-adr` if one deserves a standalone record.
 
 ## Critical sections (include when applicable)
 
@@ -118,11 +115,8 @@ the others were rejected) in the Decisions or Alternatives section.
 
 If the design depends on an unfamiliar library or service, verify before committing to
 it: check the codebase, then docs, then the web (`WebFetch` / `WebSearch` when
-available). Don't design around an assumed API.
-
-**If none of those confirm a needed fact, do not invent one.** Record it as an
-explicit uncertainty in `design.md` and surface it. "This is unconfirmed" beats a
-plausible fabrication that propagates design → plan → execute.
+available). Don't design around an assumed API. **A needed fact none of those confirm is
+never invented:** record it as an explicit uncertainty in `design.md` and surface it.
 
 ## Review the design adversarially
 
@@ -130,9 +124,7 @@ Before writing the final design, draft it and hand the draft to independent revi
 subagents that attack it from lenses you're blind to: requirement coverage,
 failure-mode/risk, simplicity/reuse, and **under-design**. Run the review per
 `references/review.md` (`SKILL.md` → *Sizing* says which run), fold the ranked delta back
-into the draft, and escalate any genuine architecture decision to the user. A structural
-finding here costs a document edit. The same defect found after the code is written costs a
-rewrite.
+into the draft, and escalate any genuine architecture decision to the user.
 
 ## Write and route
 

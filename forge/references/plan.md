@@ -36,9 +36,14 @@ Every gate command comes from one of those four sources, and the plan says which
 A **phase** is a coherent checkpoint: a set of tasks that are implemented and verified
 as a unit, its gate being the verifiers `execute` runs for this size, before the next
 phase starts. **Phases run in sequence; tasks within a phase
-run in parallel where it is safe to do so.** Order phases so each one builds on a
-working result from the phase before it — data layer before the service that uses it,
-the service before the endpoint that exposes it.
+run in parallel where it is safe to do so.**
+
+Prefer thin vertical slices: each phase cuts through every layer it needs and proves one
+or more ACs end to end, so its verifiers judge something a user could use. A layer-by-layer
+order leaves nothing working until the last phase and hides integration defects until then.
+Put foundational work first when many later tasks build on it, such as a schema migration
+or a shared contract, and say why in the phase goal. Judge each case; neither rule is a
+procedure.
 
 Each phase has:
 
@@ -50,10 +55,7 @@ Each phase has:
 
 - **standard** — 1 to 3 phases.
 - **complex** — several phases, ordered by dependency. Split a phase when its tasks
-  form two clearly separable checkpoints (e.g. "persistence layer" then "API surface").
-
-Heuristic: one phase per coherent integration boundary. If a task list crosses one
-boundary, that is a new phase.
+  form two slices that can each be verified on their own.
 
 ## Tasks
 
@@ -117,7 +119,7 @@ batches** — a small number of batches (aim ≤3), each a set of related `[P]` 
 (grouped by locality: same module or files) that one subagent implements together.
 Don't emit a batch per task: that fragments context and inflates cost for little
 parallelism. A phase with only a couple of small or tightly-coupled tasks gets no
-batches — `execute` runs it in the main agent. This is exactly what `execute` consumes.
+batches — `execute` runs it in the main agent.
 
 ## Validate before presenting
 
@@ -127,9 +129,8 @@ batches — `execute` runs it in the main agent. This is exactly what `execute` 
 - Every spec AC ID is claimed by at least one task's AC-trace, excluding retired IDs.
 - The dependency graph is acyclic and every `depends-on` ID exists.
 - No `[P]` task depends on another task in the same phase.
-- Every task has co-located tests, a real gate (a project-real command), and an anchor:
-  an AC ID, a **design element** — a named component, a seam, or a recorded convention — or
-  the task it unblocks. A task with no anchor is scope creep; drop it or find its anchor.
+- Every task has co-located tests, a real gate (a project-real command), and an
+  **AC-trace** anchor; drop a task with none or find its anchor.
 - Every `[P]` / seq call cites its parallelism evidence.
 - Each phase has a goal.
 - Under the conductor, every existing doc that recon found describing altered behaviour

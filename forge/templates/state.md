@@ -5,6 +5,7 @@
 | Size | quick / standard / complex — <one-line justification> |
 | Door | one-way / two-way door — <the triggers that fired, or "none"> |
 | Surface | ui / none — <the trigger that fired, or "none"> |
+| Issue | <key> · <URL> — absent when the brief was not an issue |
 | Created | YYYY-MM-DD |
 | Mode | auto — auto runs only; absent means no auto field applies |
 | Auto stage | Intake / Recon / DraftSpec / Clarify / Specify / SpecAudit / Design / Plan / Execute / Accept / Deliver / done |
@@ -15,14 +16,13 @@
      Surface: set by the first phase to run, per SKILL.md step 4. Never blank; moves only
      from none to ui; a downgrade needs the user's confirmation. -->
 
-<!-- Mode: auto runs only, written once. Auto stage: auto runs only, updated in place along
+<!-- Issue: written once, by specify, when the brief was an issue key or URL.
+     Mode: auto runs only, written once. Auto stage: auto runs only, updated in place along
      an edge of the stage machine. Absent Mode means none of Auto stage or ## Run applies.
      Outside an auto run, omit both rows and the ## Run section. -->
 
-<!-- state.md is the single source of truth. Re-read at the start of every phase.
-     Write SURGICALLY (see SKILL.md Universal rules for the section write-mode table).
-     Keep this file the tightest of all — if it is growing, you are restating instead of
-     referencing by AC ID. Trim. -->
+<!-- Write surgically, per SKILL.md rule 2. Keep this file the tightest of all — if it is
+     growing, you are restating instead of referencing by AC ID. Trim. -->
 
 ## Decisions
 Cross-phase decisions not captured in an artifact (incl. size promotions with reason).
@@ -43,6 +43,7 @@ Counters: fix n/3; accept re-entry n/1; diagnosed: <task IDs> (only increase)
 Denials: <one line per denied purpose and target with its consecutive count; 3 = active ban>
 Hard stop: <none or a hard-stop name>
 Lessons: <`written`, once lessons are appended for this run>
+Retro: <`written`, once `## Harness retro` is written for this run>
 
 <!-- Run start, Adopted at, Run branch and PR base are written once; write Run branch before
      the branch is created. The run created a branch exactly when Run branch differs from
@@ -94,12 +95,21 @@ open / applied / rejected(reason) / gap-blocking / gap-open / reported.
 |---|---|---|
 
 ## Verification evidence
-Written by `execute` on phase PASS — one row per AC, no prose/logs. Preserves the
-AC→code proof on green.
+Written by `execute` on phase PASS — one row per AC, no prose/logs.
 
 | AC ID | file:line | spec-defined expected value | covered | sensor |
 |---|---|---|---|---|
 | PREFIX-01 | src/checkout/refund.ts:42 | refund amount == order.total | yes | mutant: drop-field caught |
+
+## Harness retro
+Written once per change by `execute` → Finish, or by `auto` → Deliver: what went wrong, turned
+into at most three suggestions for the repo or harness so a standing issue gets fixed.
+Suggestions only; none is applied. Overwrite in place. Or the single line `none`.
+
+| What went wrong | Evidence | Suggestion | Kind |
+|---|---|---|---|
+| <the scenario: what happened, where, and what it cost> | <finding, failed gate, lesson or file:line from this change> | <the concrete fix> | check / lint rule / instruction-file line / script / standards entry |
+| e.g. the agent guessed the lint command and the gate ran the wrong one twice | failed gate on task 3 | add `Lint: pnpm lint` to `AGENTS.md` | instruction-file line |
 
 ## Handoff
 Overwrite-in-place. The recommended next verb stays first, except that a screen phase's

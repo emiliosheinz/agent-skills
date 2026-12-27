@@ -72,9 +72,10 @@ a verb is missing or unknown. Common mappings:
 | "break this into tasks", "plan the work" | `plan` |
 | "implement X", "build this", spec + plan already exist | `execute` |
 | "this detail is wrong", "correct course", "I don't like this design", "found a bug while testing", change to an in-flight spec/design/plan/code | `fix` |
-| "run it end to end", "take this to a PR without stopping", a brief handed off for unattended work | `auto` |
+| "run it end to end", "take this to a PR without stopping", a brief (free text, an issue key or URL) handed off for unattended work | `auto` |
 
-`specify` takes a feature name. If absent, ask for one and derive a kebab-case slug.
+`specify` takes a feature name, or an issue key or URL (`references/specify.md` → *Before
+you start*). If absent, ask for one and derive a kebab-case slug.
 
 Forge does not orchestrate phase transitions — you do. Start at any phase. A phase that
 finds no earlier artifacts gathers the minimum context it needs; each reference
@@ -129,7 +130,7 @@ Depth per phase:
 |-------|-------|----------|---------|
 | **specify** | Inline spec: Problem, Conventions observed, Request, 1–3 ACs; a one-way door adds Scope and Assumptions. Light domain map, no impact trace. | Full spec + impact trace + calibrated sweep | Full spec + impact trace with cross-repo/service ripples + full dimension sweep |
 | **design** | Skip | Code-reuse analysis, interfaces, verdicts, data models if any, error matrix, verification gates, risks, hard-to-reverse choices | + architecture diagram, alternatives, full risk register |
-| **plan** | Skip (one implicit phase with one implicit task) | 1–3 phases, one per integration boundary, with a parallelism assessment | Several dependency-ordered phases, sequencing, execution risks |
+| **plan** | Skip (one implicit phase with one implicit task) | 1–3 phases, each a vertical slice where it can be, with a parallelism assessment | Several dependency-ordered phases, sequencing, execution risks |
 | **execute** | Implement + the gate below | Per phase: implement + the gate below | Per phase: implement + the gate below |
 
 Gates per size. A plan phase's gate **is** its verifiers: there is no separate phase-gate
@@ -154,21 +155,17 @@ log a design skip at standard. The user still drives every transition.
 
 ### Artifact root (session CWD)
 
-All `./.specs/*` paths in this skill resolve against the **session CWD** — the
-directory the agent was invoked in — **not** the shell's current directory at
-the moment of the write. Subsequent `cd`s do not move the artifact root.
+All `./.specs/*` paths in this skill resolve against the **session CWD** — the directory
+the agent was invoked in — **not** the shell's current directory at the moment of the
+write; a later `cd` does not move the artifact root. **At the start of every phase,
+resolve it once:** capture the session CWD as an absolute path (`pwd` at the session's
+first Bash call, or the harness-provided starting directory), set
+`SPECS_ROOT="<abs>/.specs"`, and route every read, write, `mkdir`, and `ls` through
+`$SPECS_ROOT/...`. Never use a bare `.specs/...`: it resolves against the shell CWD and
+drifts into a subfolder.
 
-**At the start of every phase, resolve the artifact root once and reuse it.**
-Capture the session CWD as an absolute path (`pwd` at the very first Bash call
-of the session, or the harness-provided starting directory) and set
-`SPECS_ROOT="<abs>/.specs"`. Every read, write, `mkdir`, and `ls` inside this
-skill must go through `$SPECS_ROOT/...`. Never use a bare `.specs/...` after
-that resolution — a bare path would be interpreted against the current shell
-CWD and drift into a subfolder.
-
-If the resolved root points inside another repo's `.specs/` (e.g. the user
-invoked the skill from a nested package), **stop and confirm** with the user
-before writing.
+If the resolved root points inside another repo's `.specs/` (e.g. the user invoked the
+skill from a nested package), **stop and confirm** with the user before writing.
 
 All work for a change lives under `./.specs/<slug>/` (create it if missing):
 
@@ -242,7 +239,7 @@ With no effort dial, fold the intent into the tier.
   and review lenses and verifiers 3 and 4 at `complex`.
 
 A `quick` change should almost never dispatch a frontier subagent. When unsure between two
-tiers, pick the lower and let a failed gate promote it.
+tiers, pick the lower; a failed gate promotes it only after rule 6 classifies the failure.
 
 ## Universal rules (apply to every phase)
 
@@ -263,7 +260,9 @@ tiers, pick the lower and let a failed gate promote it.
    | `## Tasks` | update-in-place (status, evidence, each phase's `Base:`, `Fix-base:` and `Verifying:` lines) |
    | `## Open findings` | update-in-place; clear only `applied` rows on resolve |
    | `## Verification evidence` | append-only: on PASS, plus `fix`'s superseded rows |
+   | `## Harness retro` (`state.md`) | overwrite |
    | `## Handoff` | overwrite |
+   | `Issue` header field (`state.md`) | write once |
    | `Mode` and `Auto stage` header fields (`state.md`) | `Mode`: write once (`auto`); `Auto stage`: update-in-place along the stage machine |
    | `## Run` (`state.md`) | update-in-place; its write-once fields are marked (once) in the template |
    | `decisions.md` | append-only (supersede a record, never rewrite it) |
@@ -293,6 +292,13 @@ tiers, pick the lower and let a failed gate promote it.
    the check that failed, so a check gets its first run plus at most 3 re-runs. Each
    playbook names the exit. An interview or a scan gathers information rather than
    retrying a failed check, so it runs to its own stop condition instead.
+
+   **Classify the failure before each retry**, and record its kind with the cycle in the
+   task's or stage's evidence. A retry that changes nothing about the cause repeats it.
+   - *Decision error* (wrong approach, wrong reading of an AC, a plan that cannot work):
+     revise the plan or ask. More effort or a stronger model makes the same choice.
+   - *Shallow reasoning* (a missed case, an edge the code skipped): raise the effort.
+   - *Anything else*, once those two are ruled out: move to a stronger model tier.
 7. A failure the fix did not cause — one that predates the check's first failing run, or
    one in a path the fix cannot affect — spends no cycle and does not loop: record it,
    then stop and report. A cap never justifies weakening a check.

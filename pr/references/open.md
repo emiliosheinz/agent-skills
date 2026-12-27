@@ -89,8 +89,11 @@ Read what is available; none is required.
   slug if there are several; ask which if that is ambiguous.
   Under `Mode: auto` (this repository's row), the slug comes from state and
   `pr` never asks which.
-- An issue or ticket reference in a commit message or branch name. When one
-  exists, close it from the body with `Closes #<n>`.
+- The issue the change came from: `state.md`'s `Issue` field (see
+  `forge/templates/state.md`) when the change came from a `forge` run, and any issue
+  or ticket reference in a commit message or branch name. Reference each issue once
+  in the body with its key and URL. Use a closing keyword only where the host links
+  it, for example `Closes #<n>` for an issue in the same GitHub repository.
 
 ## Step 2 — Commits
 

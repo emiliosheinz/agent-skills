@@ -287,10 +287,23 @@ On a UI change with no provided design, check whether the prototype step in
   Consumers key on the door verdict for whether they fire and on the per-AC marker for
   what they scope to: see `references/verification.md`, `review.md`, `execute.md` and
   `fix.md`.
-- Each requirement carries one or more **acceptance criteria** in WHEN/THEN/SHALL
-  form: *WHEN \<condition\>, THEN the system SHALL \<observable outcome\>.* Another EARS
-  form is fine where it reads better. Each AC must have a single interpretation and a
-  precise expected outcome, and **one run must settle it**.
+- Each requirement carries one or more **acceptance criteria**. Every AC uses one of
+  the five EARS patterns (Easy Approach to Requirements Syntax):
+  - Ubiquitous (always true): *The system SHALL \<outcome\>.* e.g. "The system SHALL
+    store amounts in cents."
+  - Event-driven: *WHEN \<trigger\>, THEN the system SHALL \<outcome\>.*
+  - State-driven: *WHILE \<state\>, the system SHALL \<outcome\>.* e.g. "WHILE offline,
+    the system SHALL queue orders."
+  - Unwanted behaviour: *IF \<unwanted condition\>, THEN the system SHALL \<response\>.*
+    e.g. "IF the code is expired, THEN the system SHALL reject it with 'Code expired'."
+  - Optional feature: *WHERE \<feature is enabled\>, the system SHALL \<outcome\>.*
+
+  Each AC must have a single interpretation and a precise expected outcome, and **one
+  run must settle it**.
+- Word requirements and ACs after ASD-STE100 Simplified Technical English: one term per
+  concept (the same word for the same thing everywhere), one outcome per sentence,
+  active voice, short sentences. No vague words such as "properly", "accordingly" or
+  "appropriately".
 - A control the user operates owes a gesture: its AC names what the user does and what
   they then see, so a dead control cannot pass.
 

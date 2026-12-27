@@ -101,7 +101,8 @@ mid-spec goes here with the reason "raised mid-spec".
 |---|---|
 
 ### Requirements & Acceptance Criteria
-Functional only (what, not how). One per item. IDs `PREFIX-NN`.
+Functional only (what, not how). One per item. IDs `PREFIX-NN`. Each AC uses one of the
+five EARS patterns in `references/specify.md`.
 
 The door verdict is in state.md's header. Append `[critical]` to the ACs carrying the
 irreversible outcome (omit otherwise). The door verdict decides whether a gate fires; this

@@ -30,7 +30,9 @@ so `specify`'s review step runs lens 4 and it reads the acceptance criteria gath
    cover that it doesn't?"* Given: the drafted `spec.md`, including its verbatim Request
    block, plus the Part A problem statement and codebase findings.
 2. **Testability** — every AC falsifiable, single interpretation, precise expected
-   value, in a well-formed form such as `WHEN/THEN/SHALL`, and settled by one run. Reject
+   value, and settled by one run. An AC that fits none of the five EARS patterns in
+   `specify.md` → *Requirements and acceptance criteria* is a Major finding; a breach of
+   its wording rule is a finding too. Reject
    "no error thrown" where a state/value is the real outcome, ACs with two readings, and
    outcomes with no measurable target. An enumerated set must let each member be proved.
    This is execute's spec-coverage verifier (`verification.md`) pulled forward — an AC that

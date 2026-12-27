@@ -74,7 +74,8 @@ a verb is missing or unknown. Common mappings:
 | "this detail is wrong", "correct course", "I don't like this design", "found a bug while testing", change to an in-flight spec/design/plan/code | `fix` |
 | "run it end to end", "take this to a PR without stopping", a brief (free text, an issue key or URL) handed off for unattended work | `auto` |
 
-`specify` takes a feature name. If absent, ask for one and derive a kebab-case slug.
+`specify` takes a feature name, or an issue key or URL (`references/specify.md` → *Before
+you start*). If absent, ask for one and derive a kebab-case slug.
 
 Forge does not orchestrate phase transitions — you do. Start at any phase. A phase that
 finds no earlier artifacts gathers the minimum context it needs; each reference

@@ -288,8 +288,9 @@ A task gate or verifier stage still red after 3 cycles:
 2. Run the `diagnose` skill's procedure inline (its *The loop* section), so its probes
    and refuter are the conductor's single level of delegation. Supply the repro and the
    failing gate and skip its intake; keep its harness under `Scratch:`. Applying its
-   proposal is a T1 decision (`decide.md` → *Tiers*). A cause in the plan or design goes
-   to the Architecture owner, then `fix`.
+   proposal is a T1 decision (`decide.md` → *Tiers*). Classify each failure first, per
+   `SKILL.md` → *Retries*. A cause in the plan or design goes to the Architecture owner,
+   then `fix`.
 3. Still red: mark the task `blocked`, parked. Skip its dependents; continue every other
    task.
 

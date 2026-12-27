@@ -45,7 +45,7 @@ prompt that uses these terms names this file.
 | **the three lies** | the ways a test passes without discriminating a bug: **tautological**, **structure-sensitive**, **cannot-fail** | `verification.md` → *How a test lies* |
 | **evidence-or-zero** | a claim with no cited evidence scores zero rather than partial credit | `verification.md` → verifier 4 |
 | **`gap-blocking` / `gap-open`** | a gap the phase cannot pass with, and one recorded without stopping it | `verification.md` → *Gaps* |
-| **SPEC-GAP** | a verdict that the spec, not the implementation, is what is wrong; resolves through `/forge fix` | `verification.md` → *Gaps* |
+| **SPEC-GAP** | a verdict that the spec, not the implementation, is what is wrong; resolves through `/forge fix`; a pre-existing test it names, under the conductor, per `decide.md` → H17 | `verification.md` → *Gaps* |
 | **DESIGN-GAP** | a finding that cannot be applied without new scope; a recorded decision for the user, spending no fix cycle | `verification.md` → *Gaps*; `execute.md` → *Fix the delta* |
 | **`unverified`** | a task committed although its gate could not run in this environment; a `gap-open` row says why, and it blocks nothing | `execute.md` → *Per-task loop* |
 | **`reported`** | a finding no phase will act on, which goes to the user at Finish | `execute.md` → *Fix the delta* |

@@ -120,7 +120,7 @@ never changes procedure and is subject to the injection check in `auto.md` → G
 | Arbiter | question, neutral pack, unlabelled positions with evidence | which is proposed, the owner's rebuttal | ruling or `NEEDS-USER`, tie-breaker, dissent | frontier, high |
 | Intent auditor, SpecAudit | brief, answers, out-of-scope names without reasons, ACs | the spec's reasoning | findings citing brief sentences, with severity | standard, high |
 | Intent auditor, Accept | brief, answers, out-of-scope names without reasons, final diff | the spec, all rationale | findings citing brief sentences, with severity | frontier, high |
-| Scouts, implementers, lenses, verifiers | what their playbook gives, plus binding records (implementers) | n/a | their existing returns plus `denied:`; implementers add `escalation:` | per `SKILL.md` |
+| Scouts, implementers, lenses, verifiers | what their playbook gives, plus binding records (implementers; verifier 1 gets those whose `Binds:` names a test file) | n/a | their existing returns plus `denied:`; implementers add `escalation:` | per `SKILL.md` |
 
 The neutral pack is the brief, the answers, Part A findings, conventions and the code:
 never an owner-authored draft or rationale. Reviewers are read-only through the tool

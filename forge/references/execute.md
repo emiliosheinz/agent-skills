@@ -289,9 +289,11 @@ When the phase is done and green:
 4. **Harness retro:** when the last plan phase completes (not on every phase), list at
    most three repo or harness suggestions: a check, a lint rule, an instruction-file
    line such as `AGENTS.md` or `CLAUDE.md`, a script, or an entry in the project's
-   `CODING_STANDARDS.md` when one exists. Each cites a finding, failed gate,
-   lesson or `file:line` from this change. Write them to `state.md` → `## Harness retro`
-   and apply none. A change where nothing went wrong records `none`. Under the
+   `CODING_STANDARDS.md` when one exists. Each row describes what went wrong as a
+   concrete scenario (what happened, where, what it cost), cites its evidence (a
+   finding, failed gate, lesson or `file:line` from this change), then gives the fix.
+   Write them to `state.md` → `## Harness retro`, keeping the template's header row, and
+   apply none. A change where nothing went wrong records `none`. Under the
    conductor, Finish skips this step; `auto.md` → *Deliver* runs it.
 5. Summarize what was built, decisions made beyond the artifacts, and any unknowns.
 6. Recommend next: more phases remain → `/forge execute` again for the next phase;

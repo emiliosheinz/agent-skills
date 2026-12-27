@@ -106,9 +106,10 @@ Written once per change by `execute` → Finish, or by `auto` → Deliver: what 
 into at most three suggestions for the repo or harness so a standing issue gets fixed.
 Suggestions only; none is applied. Overwrite in place. Or the single line `none`.
 
-| kind | suggestion | grounded in |
-|---|---|---|
-| check / lint rule / instruction-file line / script / standards entry | <the concrete suggestion> | <finding, failed gate, lesson or file:line from this change> |
+| What went wrong | Evidence | Suggestion | Kind |
+|---|---|---|---|
+| <the scenario: what happened, where, and what it cost> | <finding, failed gate, lesson or file:line from this change> | <the concrete fix> | check / lint rule / instruction-file line / script / standards entry |
+| e.g. the agent guessed the lint command and the gate ran the wrong one twice | failed gate on task 3 | add `Lint: pnpm lint` to `AGENTS.md` | instruction-file line |
 
 ## Handoff
 Overwrite-in-place. The recommended next verb stays first, except that a screen phase's

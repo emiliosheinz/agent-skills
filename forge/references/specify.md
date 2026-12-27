@@ -291,12 +291,15 @@ On a UI change with no provided design, check whether the prototype step in
   the five EARS patterns (Easy Approach to Requirements Syntax):
   - Ubiquitous (always true): *The system SHALL \<outcome\>.* e.g. "The system SHALL
     store amounts in cents."
-  - Event-driven: *WHEN \<trigger\>, THEN the system SHALL \<outcome\>.*
+  - Event-driven: *WHEN \<trigger\>, THEN the system SHALL \<outcome\>.* e.g. "WHEN a
+    user submits a valid code, THEN the system SHALL lower the total by its amount."
   - State-driven: *WHILE \<state\>, the system SHALL \<outcome\>.* e.g. "WHILE offline,
     the system SHALL queue orders."
   - Unwanted behaviour: *IF \<unwanted condition\>, THEN the system SHALL \<response\>.*
     e.g. "IF the code is expired, THEN the system SHALL reject it with 'Code expired'."
   - Optional feature: *WHERE \<feature is enabled\>, the system SHALL \<outcome\>.*
+    e.g. "WHERE multi-currency is enabled, the system SHALL show totals in the buyer's
+    currency."
 
   Each AC must have a single interpretation and a precise expected outcome, and **one
   run must settle it**.

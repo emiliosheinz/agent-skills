@@ -5,6 +5,7 @@
 | Size | quick / standard / complex — <one-line justification> |
 | Door | one-way / two-way door — <the triggers that fired, or "none"> |
 | Surface | ui / none — <the trigger that fired, or "none"> |
+| Issue | <key> · <URL> — absent when the brief was not an issue |
 | Created | YYYY-MM-DD |
 | Mode | auto — auto runs only; absent means no auto field applies |
 | Auto stage | Intake / Recon / DraftSpec / Clarify / Specify / SpecAudit / Design / Plan / Execute / Accept / Deliver / done |
@@ -15,7 +16,8 @@
      Surface: set by the first phase to run, per SKILL.md step 4. Never blank; moves only
      from none to ui; a downgrade needs the user's confirmation. -->
 
-<!-- Mode: auto runs only, written once. Auto stage: auto runs only, updated in place along
+<!-- Issue: written once, by specify, when the brief was an issue key or URL.
+     Mode: auto runs only, written once. Auto stage: auto runs only, updated in place along
      an edge of the stage machine. Absent Mode means none of Auto stage or ## Run applies.
      Outside an auto run, omit both rows and the ## Run section. -->
 

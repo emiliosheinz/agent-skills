@@ -72,7 +72,7 @@ a verb is missing or unknown. Common mappings:
 | "break this into tasks", "plan the work" | `plan` |
 | "implement X", "build this", spec + plan already exist | `execute` |
 | "this detail is wrong", "correct course", "I don't like this design", "found a bug while testing", change to an in-flight spec/design/plan/code | `fix` |
-| "run it end to end", "take this to a PR without stopping", a brief handed off for unattended work | `auto` |
+| "run it end to end", "take this to a PR without stopping", a brief (free text, an issue key or URL) handed off for unattended work | `auto` |
 
 `specify` takes a feature name. If absent, ask for one and derive a kebab-case slug.
 
@@ -265,6 +265,7 @@ tiers, pick the lower and let a failed gate promote it.
    | `## Verification evidence` | append-only: on PASS, plus `fix`'s superseded rows |
    | `## Harness retro` (`state.md`) | overwrite |
    | `## Handoff` | overwrite |
+   | `Issue` header field (`state.md`) | write once |
    | `Mode` and `Auto stage` header fields (`state.md`) | `Mode`: write once (`auto`); `Auto stage`: update-in-place along the stage machine |
    | `## Run` (`state.md`) | update-in-place; its write-once fields are marked (once) in the template |
    | `decisions.md` | append-only (supersede a record, never rewrite it) |

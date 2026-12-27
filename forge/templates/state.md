@@ -108,7 +108,7 @@ Suggestions only; none is applied. Overwrite in place. Or the single line `none`
 
 | kind | suggestion | grounded in |
 |---|---|---|
-| check / lint rule / instruction-file line / script | <the concrete suggestion> | <finding, failed gate, lesson or file:line from this change> |
+| check / lint rule / instruction-file line / script / standards entry | <the concrete suggestion> | <finding, failed gate, lesson or file:line from this change> |
 
 ## Handoff
 Overwrite-in-place. The recommended next verb stays first, except that a screen phase's

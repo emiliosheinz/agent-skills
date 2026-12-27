@@ -288,7 +288,8 @@ When the phase is done and green:
    include the look list per `references/ui.md`.
 4. **Harness retro:** when the last plan phase completes (not on every phase), list at
    most three repo or harness suggestions: a check, a lint rule, an instruction-file
-   line such as `AGENTS.md` or `CLAUDE.md`, a script. Each cites a finding, failed gate,
+   line such as `AGENTS.md` or `CLAUDE.md`, a script, or an entry in the project's
+   `CODING_STANDARDS.md` when one exists. Each cites a finding, failed gate,
    lesson or `file:line` from this change. Write them to `state.md` → `## Harness retro`
    and apply none. A change where nothing went wrong records `none`. Under the
    conductor, Finish skips this step; `auto.md` → *Deliver* runs it.

@@ -24,9 +24,9 @@ const defects = []
 
 /** Top-level keys between the opening `---` line and the next `---` line. */
 function frontmatterKeys(text) {
-  const lines = text.split("\n")
+  const lines = text.split(/\r?\n/)
   if (lines[0].trim() !== "---") return new Set()
-  const end = lines.indexOf("---", 1)
+  const end = lines.findIndex((line, index) => index > 0 && line.trim() === "---")
   if (end === -1) return new Set()
   return new Set(
     lines
@@ -85,7 +85,13 @@ for (const file of files) {
     for (const match of withoutCode.matchAll(/\]\((<[^>]*>|[^)\s]+)/g)) {
       const target = match[1]
       if (isExternalOrPlaceholder(target)) continue
-      const path = decodeURI(target.split("#")[0])
+      let path
+      try {
+        path = decodeURI(target.split("#")[0])
+      } catch {
+        defects.push(`${file}:${number}: malformed link ${target}`)
+        continue
+      }
       const resolved = path.startsWith("/") ? join(root, path) : join(root, dirname(file), path)
       if (!existsSync(resolved)) defects.push(`${file}:${number}: broken link ${target}`)
     }

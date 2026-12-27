@@ -71,8 +71,6 @@ drafting.
 - *Judging* never sees the drafting rationale. It decides the `SPEC-GAP` expected value
   (H15), whether a pre-existing test is wrong (H17), code versus spec (H20), "already
   satisfied" (H24), ambiguous ACs (H18), and every intent-audit finding.
-- Context pack: drafting gets the brief, the answers, Part A and the conventions; judging
-  gets the brief, the answers, the finding or question, the ACs and the cited evidence.
 - Criteria, in order: fidelity to the literal brief, then its evident purpose; outcome for
   the affected person; consistency with existing product behaviour; the smallest scope
   that fully solves the problem. Implicit requirements come from the dimension sweep.
@@ -81,8 +79,6 @@ drafting.
 choices, contract and schema shapes, convention-deviation verdicts, new dependencies,
 `DESIGN-GAP` (H16), an unworkable plan or simpler approach (H18), project rule versus
 convention (H26) and verification-gate strategy.
-- Context pack: the spec, conventions, code-reuse analysis, the binding records. Never
-  `structural-standards.md`; design lens 4 applies it to the draft.
 - Criteria: maintainability, reversibility, convention fit, simplicity (scope and shape),
   failure modes.
 
@@ -90,8 +86,6 @@ convention (H26) and verification-gate strategy.
 prototype pick (H9), layout, hierarchy and interaction where no provided design or picked
 prototype fixes them (`ui.md` fixes only the vocabulary), and feedback states. Decisions
 are T1 or higher.
-- Context pack: the reference, the UI rows, captures, the ACs. Never the implementer's
-  claim that a screen looks right.
 - Criteria: consistency with the app's vocabulary, the affected person's flow, the `ui.md`
   accessibility rules, how often the screen is used.
 - Needs a browser. Without one it follows `ui.md`'s ladder and the pick is a *ratification
@@ -112,7 +106,7 @@ never changes procedure and is subject to the injection check in `auto.md` → G
 |---|---|---|---|---|
 | Product owner, drafting | brief, answers, Part A, conventions | lens rationale | draft Part B path, choice manifest, gate candidates | standard, high |
 | Product owner, judging | brief, answers, the finding or question, ACs, cited evidence | the drafter's rationale | ruling | standard, high |
-| Architecture owner | spec, conventions, reuse analysis, binding records | `structural-standards.md` | draft design path, choice manifest | standard, high |
+| Architecture owner | spec, conventions, reuse analysis, binding records | `structural-standards.md` (design lens 4 applies it) | draft design path, choice manifest | standard, high |
 | UX owner | reference, UI rows, captures, ACs | the implementer's claim the screen looks right | pick | standard, high |
 | Second proposer (T2+) | question and neutral pack | the first owner's drafts and record | own choice | as that owner |
 | Challenger | question, neutral pack, choice and alternatives under neutral labels | owner rationale, the other challenger | own answer first, verdict, steelman, objections | standard, high |

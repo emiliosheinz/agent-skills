@@ -119,7 +119,7 @@ batches** — a small number of batches (aim ≤3), each a set of related `[P]` 
 (grouped by locality: same module or files) that one subagent implements together.
 Don't emit a batch per task: that fragments context and inflates cost for little
 parallelism. A phase with only a couple of small or tightly-coupled tasks gets no
-batches — `execute` runs it in the main agent. This is exactly what `execute` consumes.
+batches — `execute` runs it in the main agent.
 
 ## Validate before presenting
 
@@ -129,9 +129,8 @@ batches — `execute` runs it in the main agent. This is exactly what `execute` 
 - Every spec AC ID is claimed by at least one task's AC-trace, excluding retired IDs.
 - The dependency graph is acyclic and every `depends-on` ID exists.
 - No `[P]` task depends on another task in the same phase.
-- Every task has co-located tests, a real gate (a project-real command), and an anchor:
-  an AC ID, a **design element** — a named component, a seam, or a recorded convention — or
-  the task it unblocks. A task with no anchor is scope creep; drop it or find its anchor.
+- Every task has co-located tests, a real gate (a project-real command), and an
+  **AC-trace** anchor; drop a task with none or find its anchor.
 - Every `[P]` / seq call cites its parallelism evidence.
 - Each phase has a goal.
 - Under the conductor, every existing doc that recon found describing altered behaviour

@@ -155,21 +155,17 @@ log a design skip at standard. The user still drives every transition.
 
 ### Artifact root (session CWD)
 
-All `./.specs/*` paths in this skill resolve against the **session CWD** — the
-directory the agent was invoked in — **not** the shell's current directory at
-the moment of the write. Subsequent `cd`s do not move the artifact root.
+All `./.specs/*` paths in this skill resolve against the **session CWD** — the directory
+the agent was invoked in — **not** the shell's current directory at the moment of the
+write; a later `cd` does not move the artifact root. **At the start of every phase,
+resolve it once:** capture the session CWD as an absolute path (`pwd` at the session's
+first Bash call, or the harness-provided starting directory), set
+`SPECS_ROOT="<abs>/.specs"`, and route every read, write, `mkdir`, and `ls` through
+`$SPECS_ROOT/...`. Never use a bare `.specs/...`: it resolves against the shell CWD and
+drifts into a subfolder.
 
-**At the start of every phase, resolve the artifact root once and reuse it.**
-Capture the session CWD as an absolute path (`pwd` at the very first Bash call
-of the session, or the harness-provided starting directory) and set
-`SPECS_ROOT="<abs>/.specs"`. Every read, write, `mkdir`, and `ls` inside this
-skill must go through `$SPECS_ROOT/...`. Never use a bare `.specs/...` after
-that resolution — a bare path would be interpreted against the current shell
-CWD and drift into a subfolder.
-
-If the resolved root points inside another repo's `.specs/` (e.g. the user
-invoked the skill from a nested package), **stop and confirm** with the user
-before writing.
+If the resolved root points inside another repo's `.specs/` (e.g. the user invoked the
+skill from a nested package), **stop and confirm** with the user before writing.
 
 All work for a change lives under `./.specs/<slug>/` (create it if missing):
 

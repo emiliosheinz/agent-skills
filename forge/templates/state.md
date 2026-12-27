@@ -21,10 +21,8 @@
      an edge of the stage machine. Absent Mode means none of Auto stage or ## Run applies.
      Outside an auto run, omit both rows and the ## Run section. -->
 
-<!-- state.md is the single source of truth. Re-read at the start of every phase.
-     Write SURGICALLY (see SKILL.md Universal rules for the section write-mode table).
-     Keep this file the tightest of all — if it is growing, you are restating instead of
-     referencing by AC ID. Trim. -->
+<!-- Write surgically, per SKILL.md rule 2. Keep this file the tightest of all — if it is
+     growing, you are restating instead of referencing by AC ID. Trim. -->
 
 ## Decisions
 Cross-phase decisions not captured in an artifact (incl. size promotions with reason).
@@ -97,8 +95,7 @@ open / applied / rejected(reason) / gap-blocking / gap-open / reported.
 |---|---|---|
 
 ## Verification evidence
-Written by `execute` on phase PASS — one row per AC, no prose/logs. Preserves the
-AC→code proof on green.
+Written by `execute` on phase PASS — one row per AC, no prose/logs.
 
 | AC ID | file:line | spec-defined expected value | covered | sensor |
 |---|---|---|---|---|

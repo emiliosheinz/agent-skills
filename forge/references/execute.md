@@ -112,8 +112,6 @@ recorded results.
      itself. On `Surface: none`, promote the surface first, as in *Run the verifiers*.
    - The subagent returns the files it changed and does **not** commit; you run its
      gates and commit.
-   - Use the Workflow tool to dispatch the fan-out if your runtime supports it;
-     otherwise use sequential subagent calls.
    - **Set each implementer's model tier and effort.** See `SKILL.md` → *Model & effort
      selection*.
    - The subagent returns a **compact summary**: paths changed, task-gate result
@@ -142,14 +140,11 @@ For each task:
      verdict name like `SPEC-GAP` belongs in no source file, comment, test name or
      description, fixture, or commit message. `.specs/` is a working directory the
      repository need not carry, so a reader a year from now has the code and nothing to
-     resolve the reference against: the comment points at nothing and the test name names
-     nothing.
+     resolve the reference against.
 
-     State the thing itself instead. `// A declared pair cannot change the verdict, so
-     holding these in a contributor-editable file would be a knob that does nothing`,
-     rather than `// EVAL-04 forbids declared pairs from changing the verdict`. A test
-     says what behaviour it pins — `it("rejects a session whose IdP token was revoked")`,
-     rather than `it("AUTH-02")`. **The trace lives in `state.md`'s evidence rows**
+     State the thing itself instead: a comment states the rule, and a test says what
+     behaviour it pins — `it("rejects a session whose IdP token was revoked")`, rather
+     than `it("AUTH-02")`. **The trace lives in `state.md`'s evidence rows**
      (`AC ID → file:line`), which is precisely why the code does not have to carry it.
    - Write only what the task needs: no anticipatory code, no single-use abstractions,
      no unrequested configurability, no error handling for impossible states.
@@ -224,7 +219,7 @@ If a verifier FAILs:
 
 **At most 3 fix → re-verify cycles per stage.** Each stage has its own budget. If a stage is
 still failing after 3, stop there and escalate to the user with the delta and what was
-tried. Never loop forever or weaken a check.
+tried.
 
 **Record each finding's disposition** — `applied`, `rejected(reason)`, or `reported`. A
 rejection with **no reason is a gap**. This is the detector for a finding that is raised in
@@ -246,8 +241,7 @@ report. On a later invocation, a SPEC-GAP row whose AC now has its expected valu
 
 **On PASS**, append a compact **Verification evidence** subsection in `state.md` —
 one row per AC (`AC ID → file:line → spec-defined expected value → covered`) plus the
-sensor result. No prose, no logs. This preserves the AC-to-code proof that would
-otherwise be lost once tests are green. Clear the `Verifying:` and `Fix-base:` lines.
+sensor result. No prose, no logs. Clear the `Verifying:` and `Fix-base:` lines.
 
 ## Test integrity (non-negotiable)
 
@@ -265,8 +259,6 @@ otherwise be lost once tests are green. Clear the `Verifying:` and `Fix-base:` l
 
 ## Scope guardrail
 
-Resist refactoring or improving beyond the task. Concretely:
-
 - **Match existing style**, even where you'd personally do it differently.
 - **Remove only what your change orphaned** — never pre-existing dead code. Note
   unrelated dead code as a deferred open item instead of deleting it.
@@ -276,18 +268,12 @@ Resist refactoring or improving beyond the task. Concretely:
 
 ## When to stop and ask
 
-Stop and ask when proceeding is impossible:
-
-- ambiguous scope with materially different outcomes;
-- a missing dependency that can't be substituted;
-- existing code that makes the planned approach unworkable.
-
-Also **speak up (don't silently proceed)** when:
-
-- a materially simpler valid approach emerges mid-implementation; or
-- an AC genuinely reads two ways — surface it against the AC ID rather than guessing.
-
-For everything else, note the unknown and continue; surface all unknowns at the end.
+Stop and ask when proceeding is impossible: ambiguous scope with materially different
+outcomes, a missing dependency that can't be substituted, or existing code that makes the
+planned approach unworkable. Also **speak up (don't silently proceed)** when a materially
+simpler valid approach emerges mid-implementation, or an AC genuinely reads two ways —
+surface it against the AC ID rather than guessing. For everything else, note the unknown
+and continue; surface all unknowns at the end.
 
 ## Finish
 

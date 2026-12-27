@@ -109,9 +109,8 @@ Then work the list top-down:
   architecture decision — not a mechanical tightening — goes to the user via
   `AskUserQuestion` with a recommended default. Do not silently pick a side on something
   only the user can decide.
-- **Never loop forever or weaken a check to pass.** Widening an AC or deleting a
-  requirement just to clear a finding defeats the review — if a finding can't be resolved
-  cleanly, record it and surface it.
+- **Never weaken a check to pass** (`SKILL.md` rule 7): widening an AC or deleting a
+  requirement to clear a finding is weakening. Record the finding and surface it.
 
 A spec defect the review surfaces is logged to `state.md` Decisions. Fixes land in the
 artifact itself; the review leaves no separate file.
@@ -119,8 +118,7 @@ artifact itself; the review leaves no separate file.
 ## Graceful degradation (never fake a review)
 
 - **No subagents available:** the author runs each applicable lens inline, sequentially,
-  with fresh framing per lens — same discipline, one context. Working inline is fine for
-  a small change.
+  with fresh framing per lens — same discipline, one context.
 - **No spec (design run without one):** reviewer 1 traces coverage against the acceptance
   criteria gathered inline at design time, same structure.
 

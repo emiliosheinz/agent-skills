@@ -3,7 +3,6 @@
 **Goal:** reach shared understanding of the problem with the user, then capture what to
 build as testable requirements. Output: `./.specs/<slug>/spec.md`.
 
-This is the heaviest phase. Everything downstream inherits its quality. Do not rush it.
 Sizing controls how much you *write*, never whether you bother to *understand*.
 
 ## Before you start
@@ -26,7 +25,6 @@ Pasted text works as before.
 
 Specify runs in **two ordered passes** with a gate between them. **Do not mix them.**
 Part A captures the world as it *is* (no decisions). Part B decides what to *build*.
-Mixing the two makes you propose solutions before you understand the problem.
 
 ---
 
@@ -36,18 +34,16 @@ Mixing the two makes you propose solutions before you understand the problem.
 solutions, sketch architecture, prioritize, or set scope here. Capture the world as it
 is.
 
-Three activities run together and interleave. None of them is "done" until you have
-shared understanding. Pursue all three until they are done. Each states its own size
-calibration inline — A2's Move 2 and A3's outward search both narrow at `quick`. Size
-changes how far an activity reaches, never whether it runs.
+Three activities run together and interleave until you have shared understanding. Each
+states its own size calibration inline — A2's Move 2 and A3's outward search both narrow
+at `quick`. Size changes how far an activity reaches, never whether it runs.
 
 ### A1. Interview to shared understanding
 
 There is no fixed question list. At every turn you decide the next question from what
 is still unclear.
 
-1. **One question at a time.** Use `AskUserQuestion` when available (fall back to a
-   single plain question otherwise). Never bundle unrelated topics. Tightly related
+1. **One question at a time**, per `SKILL.md` → *Orchestration*. Tightly related
    sub-questions under one topic are fine.
 2. **Walk the tree.**
    - Each answer either closes a branch or opens new ones.
@@ -67,23 +63,15 @@ is still unclear.
    belongs to, so it survives a compaction. A decision about what to build waits for Part B
    as an open question.
 
-**How to pick the next question:** ask yourself *"if a peer asked me to describe this
-problem right now, where would I have to guess or hedge?"* Every place you'd hedge is a
-gap; every gap is the next branch.
-
 **Stop condition.** Concretely: every open branch is closed or recorded as an open
 question, and nothing in Part A's template requires invention to fill. Said another
 way: you could describe the problem, the people affected, the constraints, prior art,
 and codebase reality, and the user would say *"yes, that's it."*
 
-Signals that often hide gaps (use to find branches, not as a script):
-
-- the lived experience of the affected person;
-- adjacent stakeholders the user didn't name;
-- the current workarounds and how widespread they are;
-- hard boundaries (technical, legal, operational, time);
-- what is settled vs. assumed-settled vs. open;
-- prior attempts, internal or external.
+Signals that often hide gaps (to find branches, not a script): the affected person's lived
+experience; adjacent stakeholders the user didn't name; current workarounds and how
+widespread they are; hard boundaries (technical, legal, operational, time); what is
+settled vs. assumed-settled vs. open; prior attempts, internal or external.
 
 ### A2. Scan the codebase — map, then trace impact
 
@@ -149,13 +137,10 @@ lands in, nothing more.
 
 **How to run it (calibrated by size).** Decompose the touched surface into ranked areas,
 highest likely blast radius first. Dispatch one read-only subagent per area in parallel
-per SKILL.md's Orchestration rules, each stateless with a strict return contract: what's
-there · what the change would touch · dependents · integration points · in-domain prior
-art. Locating files is economy/low work (SKILL.md Model & effort selection) — don't spend
-frontier tokens on it; the author synthesizes the returns into the blast-radius picture.
-Investigate before deciding: note the conventions the code already shows rather than
-invent new ones. Ground every claim in something you actually read or ran. **What the
-code answers is not a question for the user — it feeds A1.**
+at economy tier (`SKILL.md` → *Model & effort selection*), each with a strict return
+contract: what's there · what the change would touch · dependents · integration points ·
+in-domain prior art. The author synthesizes the returns into the blast-radius picture.
+**What the code answers is not a question for the user — it feeds A1.**
 
 **The scan is done when every bullet of Move 1 — and, at standard+, every heading of
 Move 2 — either holds an entry citing `file:line`, or names the search that came back
@@ -163,17 +148,14 @@ empty (the pattern you ran and the paths you ran it over).** A heading left blan
 gap; "looked and found nothing here" is a finding. This is the stop condition: not a
 feeling of thoroughness, and not a line count.
 
-Search quality decides what that sweep can find, and the reuse analysis in `design.md`
-inherits it. Use the best search the toolchain offers. Prefer a syntax-aware/structural
-search when one is available, since a plain text/regex search misses how symbols are
-actually declared (arrow functions, methods, exported consts, decorators). Fall back to
-text search otherwise. Exclude generated, vendored, and build output so the scan does not
-surface false "prior art" from dependencies.
+Search quality bounds the sweep and `design.md`'s reuse analysis. Prefer a
+syntax-aware/structural search when one is available: plain text/regex misses arrow
+functions, methods, exported consts and decorators. Exclude generated, vendored, and build
+output so the scan does not surface false "prior art" from dependencies.
 
 ### A3. Surface external references
 
-Actively look outward, not just at URLs the user mentioned. The point is to avoid
-rebuilding something that already exists or repeating a known mistake.
+Actively look outward, not just at URLs the user mentioned.
 
 **Size calibration — this is the only statement of it.** How far you reach outward follows
 what the change risks:
@@ -199,9 +181,8 @@ Rules:
 
 - Fetch every source before recording it. Never cite from a search snippet.
 - Never invent a URL.
-- Stay focused on the problem.
 - Summarize relevance; do not reproduce content.
-- If a search returns nothing relevant, say so and move on. Do not add filler.
+- If a search returns nothing relevant, say so and move on.
 
 If web tools are unavailable, say so in the spec and lean on codebase prior art.
 
@@ -247,7 +228,7 @@ scope, in their words. Then cover the following, asking only for what is genuine
   table. Anything a reader might reasonably assume is included but isn't must appear
   here, with a reason. The feature boundary is fixed once Part B starts: if the user
   raises a new capability mid-spec, add it to the out-of-scope table with the reason
-  "raised mid-spec" and continue. This keeps scope from expanding while losing nothing.
+  "raised mid-spec" and continue.
 - **Requirements & acceptance criteria.** See below.
 - **Assumptions & discretion.** Split per the Part A closure gate. Flag assumptions
   that would invalidate the spec if proven false. A user decision gets asked, never
@@ -310,15 +291,10 @@ On a UI change with no provided design, check whether the prototype step in
 - A control the user operates owes a gesture: its AC names what the user does and what
   they then see, so a dead control cannot pass.
 
-**Acceptance criteria are written here and nowhere else.** Design, plan, and execute
-reference the IDs; they never restate the criterion text. This is the single trace
-that ties code back to intent.
-
 ### Implicit-requirement dimension sweep
 
 For complex changes, walk the relevant dimensions. Each resolves to a concrete
-requirement **or** an explicit "N/A because \<reason\>". Skipping one silently is how
-production gaps ship.
+requirement **or** an explicit "N/A because \<reason\>", never skipped silently.
 
 At `standard`, run it calibrated: resolve only the concerns this change touches among
 state, persistence, external calls and concurrency.
@@ -373,18 +349,14 @@ user.
 
 ## Write the spec and route
 
-Write `./.specs/<slug>/spec.md` from `templates/spec.md`, sized per `SKILL.md` → *Sizing*
-(quick = Problem, Conventions observed, Request and ACs, a few lines; complex = full
-matrix + dimension sweep + prior art). Set or confirm `Size` and `Door` in `state.md` and
-append any decisions made. Present any chosen defaults when you report.
+Write `./.specs/<slug>/spec.md` from `templates/spec.md`, sized per `SKILL.md` → *Sizing*.
+Set or confirm `Size` and `Door` in `state.md` and append any decisions made. Present any
+chosen defaults when you report.
 
-Recommend the next phase by size:
-
-- **quick:** "Size: quick — skip design and plan. Run `/forge execute`."
-- **standard / complex:** "Run `/forge design` next."
-- **Specify may recommend skipping design when** the standard change, on a two-way door,
-  adds **no new public interface, pattern, or data model.** In that case recommend `/forge
-  plan` directly and log the skip in `state.md` Decisions.
+Recommend the next phase per `SKILL.md` → *Sizing*. **Specify may recommend skipping
+design when** the standard change, on a two-way door, adds **no new public interface,
+pattern, or data model.** In that case recommend `/forge plan` directly and log the skip
+in `state.md` Decisions.
 
 If a significant decision still needs alignment, run `/create-rfc` first regardless of
 size.

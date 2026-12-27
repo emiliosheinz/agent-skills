@@ -43,6 +43,7 @@ Counters: fix n/3; accept re-entry n/1; diagnosed: <task IDs> (only increase)
 Denials: <one line per denied purpose and target with its consecutive count; 3 = active ban>
 Hard stop: <none or a hard-stop name>
 Lessons: <`written`, once lessons are appended for this run>
+Retro: <`written`, once `## Harness retro` is written for this run>
 
 <!-- Run start, Adopted at, Run branch and PR base are written once; write Run branch before
      the branch is created. The run created a branch exactly when Run branch differs from
@@ -100,6 +101,15 @@ AC→code proof on green.
 | AC ID | file:line | spec-defined expected value | covered | sensor |
 |---|---|---|---|---|
 | PREFIX-01 | src/checkout/refund.ts:42 | refund amount == order.total | yes | mutant: drop-field caught |
+
+## Harness retro
+Written once per change by `execute` → Finish, or by `auto` → Deliver: what went wrong, turned
+into at most three suggestions for the repo or harness so a standing issue gets fixed.
+Suggestions only; none is applied. Overwrite in place. Or the single line `none`.
+
+| kind | suggestion | grounded in |
+|---|---|---|
+| check / lint rule / instruction-file line / script | <the concrete suggestion> | <finding, failed gate, lesson or file:line from this change> |
 
 ## Handoff
 Overwrite-in-place. The recommended next verb stays first, except that a screen phase's

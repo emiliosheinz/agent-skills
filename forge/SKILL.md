@@ -263,6 +263,7 @@ tiers, pick the lower and let a failed gate promote it.
    | `## Tasks` | update-in-place (status, evidence, each phase's `Base:`, `Fix-base:` and `Verifying:` lines) |
    | `## Open findings` | update-in-place; clear only `applied` rows on resolve |
    | `## Verification evidence` | append-only: on PASS, plus `fix`'s superseded rows |
+   | `## Harness retro` (`state.md`) | overwrite |
    | `## Handoff` | overwrite |
    | `Mode` and `Auto stage` header fields (`state.md`) | `Mode`: write once (`auto`); `Auto stage`: update-in-place along the stage machine |
    | `## Run` (`state.md`) | update-in-place; its write-once fields are marked (once) in the template |

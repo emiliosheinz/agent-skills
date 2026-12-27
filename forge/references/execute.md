@@ -298,10 +298,14 @@ When the phase is done and green:
 2. **Lessons:** if anything non-obvious came up (a hack, a gotcha, a wrong assumption
    you corrected, a skipped gate), append it to `./.specs/<slug>/lessons.md` per
    `SKILL.md` → *Lessons*. Routine success writes nothing.
-3. **Report what no phase will act on:** every `reported` finding; any lesson a command
-   could enforce, proposed as a concrete check; and any judgement lesson, naming the
-   project's `CODING_STANDARDS.md` as its destination when one exists. On a screen phase,
+3. **Report what no phase will act on:** every `reported` finding. On a screen phase,
    include the look list per `references/ui.md`.
-4. Summarize what was built, decisions made beyond the artifacts, and any unknowns.
-5. Recommend next: more phases remain → `/forge execute` again for the next phase;
+4. **Harness retro:** when the last plan phase completes (not on every phase), list at
+   most three repo or harness suggestions: a check, a lint rule, an instruction-file
+   line such as `AGENTS.md` or `CLAUDE.md`, a script. Each cites a finding, failed gate,
+   lesson or `file:line` from this change. Write them to `state.md` → `## Harness retro`
+   and apply none. A change where nothing went wrong records `none`. Under the
+   conductor, Finish skips this step; `auto.md` → *Deliver* runs it.
+5. Summarize what was built, decisions made beyond the artifacts, and any unknowns.
+6. Recommend next: more phases remain → `/forge execute` again for the next phase;
    all phases done → suggest review or shipping.

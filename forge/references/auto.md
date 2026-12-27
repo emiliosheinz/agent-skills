@@ -322,9 +322,10 @@ Stage Deliver; every exit after Intake except an already-satisfied brief lands h
 each step on resume when state shows it done.
 
 1. Lessons, once (`Lessons:`), per `SKILL.md` → Lessons.
-2. Park every not-done task with dirty `files`.
-3. Overwrite Handoff, before any PR opens.
-4. Compute the status. Write `Scratch:/<repo>-brief.md` per repository, also under
+2. Harness retro, once (`Retro:`), per `execute.md` → *Finish*.
+3. Park every not-done task with dirty `files`.
+4. Overwrite Handoff, before any PR opens.
+5. Compute the status. Write `Scratch:/<repo>-brief.md` per repository, also under
    `--no-pr` and local-only landings so a later plain `/pr` has it:
    - the status;
    - ratification items per `decide.md` → *Tiers* (Ratification items), plus an
@@ -335,28 +336,28 @@ each step on resume when state shows it done.
    - prose disclosures: stacked parent pushed, docs updated, reviews not independent,
      arbiter on the same model, installs run with lifecycle
      scripts off or skipped, red baseline tests, open audit findings, reported findings,
-     Finish reports, UX captures or "no servable page", a rule-versus-convention conflict,
+     Finish reports, the harness retro, UX captures or "no servable page", a rule-versus-convention conflict,
      an RFC or ADR recommendation, a sibling skill missing (session preflight);
    - a decision log of one plain line per T1-or-higher record, with no verification
      results.
    No planning identifiers anywhere.
-5. Pre-pass over every repository before any push: the Commit guard over the run range;
+6. Pre-pass over every repository before any push: the Commit guard over the run range;
    credential and `.specs/` scans over the stacked parent's unpushed range; the parent's
    ancestry rechecked; the body rendered from the brief and scanned for credentials and
    identifiers (remove an identifier). A credential is hard stop credential and a moved
    HEAD is hard stop unexpected git state; both land local only. A repository failing
    any other check is recorded `withheld` in `Delivery` and not delivered.
-6. Under `--no-pr`, a local-only stop, or no `pr` skill: report the commits per
+7. Under `--no-pr`, a local-only stop, or no `pr` skill: report the commits per
    repository. For each repository that already has a `PR`, re-render its block with the
-   stop status (an edit, no push). Go to step 9.
-7. Run `pr` per repository with a commit, not yet `opened` and not `withheld`, passing
-   the slug so it asks nothing. Pushes happen only inside `pr`, after step 5 cleared
+   stop status (an edit, no push). Go to step 10.
+8. Run `pr` per repository with a commit, not yet `opened` and not `withheld`, passing
+   the slug so it asks nothing. Pushes happen only inside `pr`, after step 6 cleared
    every repository. Record its per-act result in `PR` and `Delivery` (`opened` or
    `failed: <act>`); a failure marks that repository and continues with the rest.
-8. Compute the final status. The conductor, not `pr`, re-renders the delimited
+9. Compute the final status. The conductor, not `pr`, re-renders the delimited
    status-and-links block of every PR in the `PR` column, a single PR and a resume
    included; with PRs in more than one repository this also links each to the others.
-9. For each repository with no commit since run start, on every path into this step,
+10. For each repository with no commit since run start, on every path into this step,
    check out `Original branch` and delete the branch the run created, only when its tip
    is `Run start`. Report: the status, PR URLs, each Guards → *Harness snippet*
    guarantee not enforced labelled prose-only, `.patch` paths, failures with retry

@@ -120,7 +120,7 @@ recorded results.
      (pass/fail), AC IDs satisfied, deviations/blockers/assumptions. No raw logs,
      diffs, or test dumps.
    - Under the conductor, the summary also ends with `escalation:` (`none`, or
-     `SPEC-GAP: <AC> <evidence> [test: <protected file>]`) and `denied:`. Every implementer
+     `SPEC-GAP: <AC> <evidence> [test: <file>]`, also for a pre-existing test wrong per the spec) and `denied:`. Every implementer
      prompt carries `auto.md` → Guards → *Dispatch preamble*.
 5. Each task follows the **per-task loop** below.
 6. **Run the phase's gate:** its verifiers, then fix the delta (below).
@@ -260,9 +260,8 @@ otherwise be lost once tests are green. Clear the `Verifying:` and `Fix-base:` l
 - If a test is genuinely wrong per the spec, stop and ask before changing it.
 - Don't fake a gate — a check that can't run is recorded as a gap (see
   `references/verification.md`).
-- Under the conductor, never change a protected file (`Scratch:/<repo>.protected`);
-  escalate with `escalation: SPEC-GAP ... test: <file>` and follow `auto.md` → *Recovery
-  and caps* (`decide.md` → *Dispositions* H17).
+- Under the conductor, a pre-existing test is changed only as `decide.md` →
+  *Dispositions* (H17) allows.
 
 ## Scope guardrail
 

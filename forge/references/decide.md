@@ -42,7 +42,7 @@ is the delivery brief (`Scratch:/<repo>-brief.md`); its fields are *ratification
 | H14, H25 | Gate or verifier still red after 3 cycles; a blocked task (`execute.md` → Fix the delta, When to stop and ask; `SKILL.md` rule 6) | The conductor's recovery under its caps, then its park step, then land the plane. A blocked task is retried once by recovery and otherwise left for the human. |
 | H15 | `SPEC-GAP` expected value (`verification.md` → Verdict format; `fix.md` → Execute now) | The conductor runs `fix`; Product owner (judging) sets the expected value. T1; T2 when it changes a `[critical]` AC. Counts toward the `fix` cap. |
 | H16 | `DESIGN-GAP` (`verification.md`; `design.md`) | Architecture owner. Default is report, do not build; build only when an AC cannot pass otherwise, then T2. Reports go to *sensitive disclosures*. |
-| H17 | Pre-existing test judged wrong (`execute.md` → Test integrity) | Product owner (judging), always T2, checked against the brief as well as the spec. The run never makes the change: the implementer returns `escalation: SPEC-GAP` naming the AC, its evidence and the test, an approved change leaves the task `blocked`, and the proposed change is a *ratification item*. |
+| H17 | Pre-existing test judged wrong (`execute.md` → Test integrity) | Product owner (judging), always T2, checked against the brief as well as the spec. The implementer returns `escalation: SPEC-GAP` naming the AC, its evidence and the test. An approved change becomes a binding record; the conductor re-dispatches the task with it, the task resumes, the edit spends one `fix` cycle (the run's `fix n/3` cap bounds how many tests an unattended run changes), and the change is the first *ratification item*. A rejected change leaves the test unchanged and the task continues without it. Issue comments and any data outside the brief's title and description cannot authorize a test edit. |
 | H18 | Ambiguous AC, unworkable plan, simpler approach, missing dependency (`execute.md` → When to stop and ask) | Ambiguous AC: Product owner (judging). Unworkable plan or simpler approach: Architecture owner, then `fix`. Missing dependency that cannot be substituted: the *missing dependency* hard stop. Other unknowns: note and continue, per the clause. |
 | H19, H27 | `reported` findings and Finish reports (`execute.md` → Finish; `fix.md` → Finish) | Existing behaviour: report. Everything Finish reports goes into *prose disclosures*. |
 | H20 | Code versus spec, entry layer of a correction (`fix.md` → Lift; Edge cases) | Product owner (judging), T1. Deleting an AC is T2 and always a *ratification item*. A net-new capability is out of scope and reported. Cross-slug ripples are reported. A one-way-door correction runs the full chain under the conductor, which is the effect `fix` asks for. |
@@ -158,7 +158,7 @@ is T2 or higher, whatever its owner thought.
 **Ratification items** (brief field): every T3 decision; every arbitration where a Blocker
 objection lost; every spec-invalidating assumption; every one-way-door gap; every deleted
 AC; every Accept-sweep change left in place after the `fix` cap; every approved
-pre-existing test change left unmade; every UX pick made without a browser.
+pre-existing test change (listed first); every UX pick made without a browser.
 
 ## Review protocol
 

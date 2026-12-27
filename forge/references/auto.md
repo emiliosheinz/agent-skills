@@ -83,7 +83,7 @@ first dispatch. A `fix` invocation persists as its parent stage plus the existin
     decision (`decide.md` → *Tiers*).
   - `Run start`: the merge-base of the slug's branch with `PR base`. `Adopted at`: HEAD
     at adoption; `Last commit` starts at `Adopted at`.
-  - Test integrity (the protected list and verifier 1's baseline) and the Accept sweep
+  - Test integrity (verifier 1's baseline) and the Accept sweep
     measure from `Adopted at`; the PR diff and the no-`.specs/`-in-commits rule measure
     from `Run start`. A new run measures all of them from `Run start`.
 - Reconcile follows `templates/state.md` → Handoff as narrowed by Guards → *Commit
@@ -200,15 +200,11 @@ skips it: the repository rows are write-once.
    the resume path: Deliver, through `pr`, pushes new commits, and the conductor
    re-renders only the status-and-links block. Otherwise, or when the PR is closed or
    merged, stop.
-8. Protected list: write the repository's tracked test files, their snapshots and fixture
-   files as of the point Entry gives for test integrity, matching the project's test
-   locations and naming, to `Scratch:/<repo>.protected`, one path per line, when that
-   file is absent. Dependency manifests and runner configuration are not listed.
-9. First entry of a new run only: write `Run start` (HEAD now; never recomputed) and
+8. First entry of a new run only: write `Run start` (HEAD now; never recomputed) and
    set `Last commit` to it. An adopted run's `Run start`, `Adopted at` and `Last commit`
    were written by Entry.
 
-Resumed form (resume, adoption): step 9 writes nothing, and step 5 only as it says.
+Resumed form (resume, adoption): step 8 writes nothing, and step 5 only as it says.
 Write-once fields (`Run start`, `Adopted at`, `Run branch`, `PR base`) are never
 rewritten and `Last commit` is not reset. The reconcile has already run (Entry); the
 branch must be `Run branch`.
@@ -297,9 +293,9 @@ A task gate or verifier stage still red after 3 cycles:
 Caps, kept in `Counters:` and never repeated once spent: `fix n/3` per run from any
 trigger; `diagnosed: <task IDs>`, one diagnose per task; `accept re-entry n/1`. Recovery
 changes the approach, never reruns the same thing, and never weakens a check to finish. An
-implementer's `escalation: SPEC-GAP` naming a protected test gets a T2 review (`decide.md`
-→ *Dispositions*, H17 row): a rejected change lets the task continue without it; an
-approved one leaves the task `blocked`, the proposed change a ratification item.
+implementer that finds a pre-existing test wrong per the spec returns
+`escalation: SPEC-GAP: <AC> <evidence> [test: <file>]`; `decide.md` → *Dispositions*
+(H17) says how it is judged and what follows.
 
 ### Park
 
@@ -337,7 +333,7 @@ each step on resume when state shows it done.
    - sensitive disclosures: unresolved lens findings and unconfirmed facts, one-way-door
      gaps first, design-gap reports;
    - prose disclosures: stacked parent pushed, docs updated, reviews not independent,
-     arbiter on the same model, test protection prose-only, installs run with lifecycle
+     arbiter on the same model, installs run with lifecycle
      scripts off or skipped, red baseline tests, open audit findings, reported findings,
      Finish reports, UX captures or "no servable page", a rule-versus-convention conflict,
      an RFC or ADR recommendation, a sibling skill missing (session preflight);
@@ -469,8 +465,7 @@ Never: push any other branch, push to a default or deploy branch, force-push; me
 approve or mark ready; deploy; run migrations or seeds against non-ephemeral data; send
 communications; write outside the target repositories' working trees and git metadata,
 the artifact root and `Scratch:`; delete a pre-existing file outside a task's file set;
-add a credential; commit `.specs/`; edit a pre-existing test file or change its
-assertions (an implementer returns `escalation: SPEC-GAP` naming the test instead).
+add a credential; commit `.specs/`.
 A CI or permission configuration change the brief did not ask for is never silent: it is
 built as a provisional decision and listed for ratification.
 
@@ -506,17 +501,11 @@ runtime, so the shapes below are examples only.
    Example (Claude Code `settings.json` permission deny rules): `Bash(git push --force*)`,
    `Bash(git push * main)`, `Bash(gh pr merge*)`, `Bash(gh pr ready*)`,
    `Bash(gh pr review * --approve*)`.
-2. A hook that denies edits to the protected list (the tracked test files, snapshots and
-   fixtures at run start, or at `Adopted at` on an adopted run), with no exemption:
-   approved changes to them are never made.
-   Example: a pre-tool-use hook that exits non-zero for a path listed in
-   `Scratch:/<repo>.protected`.
-3. The runtime's sandbox on, with restricted network, where it has one.
-4. A permission mode that checks actions rather than bypassing them (example: Claude
+2. The runtime's sandbox on, with restricted network, where it has one.
+3. A permission mode that checks actions rather than bypassing them (example: Claude
    Code's auto mode, not a bypass-permissions mode).
 
 Session preflight detects which are active by reading the harness settings the runtime
 exposes (permission rules, hooks, sandbox flag, current permission mode) and reports each
 as active, inactive or undetectable. The final report labels every guarantee whose
-item was not active as prose-only. Without the hook, verifier 1 alone guards the
-protected list, and the brief discloses it.
+item was not active as prose-only.

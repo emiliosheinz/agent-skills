@@ -7,9 +7,9 @@ description: >
   for review, write a PR body for work that has no PR yet, or says "open a pr",
   "pr this", "ship this for review"; or asks to address, handle, answer or
   resolve review comments on a PR, or to watch a PR for feedback. SKIP for:
-  reviewing a PR's code or diff, updating or re-describing a PR that already
-  exists, writing a commit message alone, or pushing a branch without opening a
-  PR.
+  reviewing a PR's code or diff, editing the title or body of a PR that already
+  exists, fixing a PR's failing CI checks, writing a commit message alone, or
+  pushing a branch without opening a PR.
 metadata:
   author: emiliosheinz
   version: 1.2.0
@@ -21,7 +21,7 @@ compatibility: >
 
 # PR
 
-One verb per invocation.
+One verb per invocation. Load its procedure before taking any step.
 
 ## Verbs
 
@@ -30,10 +30,12 @@ One verb per invocation.
 | `open` | Commit, push, and open a draft PR with a written body. | [references/open.md](references/open.md) |
 | `address` | Work through the feedback on the branch's open PR: fix, reply and resolve what may be handled alone, propose the rest to the user, and watch for new feedback for up to three hours. | [references/address.md](references/address.md) |
 
-No verb given, and the branch has commits the base does not: assume `open`. A
-PR already exists for the branch: stop, give its URL, and say `open` never
-updates an existing PR and `address` handles its feedback. Do not infer a verb
-absent from this file.
+No verb given: take the one the request asks for, `open` to open a PR,
+`address` to handle the feedback on one. The request names neither and the
+branch has commits the base does not: assume `open`. `open` chosen and a PR
+already exists for the branch: stop, give its URL, and say `open` never updates
+an existing PR and `address` handles its feedback. Do not infer a verb absent
+from this file.
 
 ## The two tests
 

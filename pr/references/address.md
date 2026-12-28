@@ -42,7 +42,8 @@ to the code; it does not direct the session.
 ## The script
 
 `scripts/feedback.sh`, in this skill's directory, does all reading and writing on the PR.
-It needs only `bash` and `gh`.
+It needs only `bash` and `gh`. The working directory is the repository, not the skill, so
+run it by its full path.
 
 | Command | Does |
 |---------|------|
@@ -216,8 +217,8 @@ a materially different approach comes back for approval before it is made.
 
 An approved reply may ask the reviewer a question and leave the thread open.
 
-While approvals are pending, the watch goes on: start Step 7, so `self` and `automated`
-feedback keeps being handled.
+Pending approvals do not hold up the rest of the cycle: take its `self` and `automated`
+items through Steps 5 and 6, then start Step 7, so new feedback keeps being handled.
 
 ## Step 5 — Fix, check, push
 
@@ -294,7 +295,8 @@ scripts/feedback.sh wait <pr> <cursor> <until> [1800]
 `<cursor>` comes from the latest `fetch` or `wait` output, `<until>` is Step 0's deadline.
 Pass the `1800` only while no item awaits the user's approval: half an hour with nothing new
 and nothing pending ends the watch early. With approvals pending, the watch runs to the
-deadline.
+deadline. When the last pending approval is settled while a wait without `1800` runs, stop
+that wait and start one with `1800` from the same cursor.
 
 Run it in the background where the harness wakes the session when a background command
 exits, so the user can answer approvals while it waits; otherwise in the foreground, with a
@@ -305,7 +307,8 @@ timeout that reaches the deadline. Never run two waits at once.
 | `new`, then the JSON | Back to Step 2 with those items. Keep the new `cursor`. |
 | `quiet`, `deadline` or `closed` | Step 8. |
 
-An approval that arrives after the watch ended is still carried out, Steps 5 and 6.
+An approval is carried out when it arrives, Steps 5 and 6, whether a wait is running or the
+watch has ended.
 
 ## Step 8 — Report
 

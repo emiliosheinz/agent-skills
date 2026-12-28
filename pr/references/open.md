@@ -53,7 +53,7 @@ gh pr view --json number,url,state                               # existing PR
 | `gh auth status` fails | Stop. Name `gh auth login` and let the user run it. |
 | `gh repo view` reports `no git remotes found` | Stop. The repo has no remote. Same response when every `gh` call fails for lack of network. |
 | `$BRANCH` is `$BASE` | **Stop.** Say the change needs a branch, and that the user should create it. Do not create it for them. |
-| `gh pr view` returns a PR in any state | **Stop.** Give its URL. Say `open` never updates an existing PR, and that changing the body is a manual edit for now. |
+| `gh pr view` returns a PR in any state | **Stop.** Give its URL. Say `open` never updates an existing PR, that changing the body is a manual edit for now, and that `/pr address` handles its review feedback. |
 | 0 commits ahead of `origin/$BASE` and nothing uncommitted | Stop. There is no change to open a PR for. |
 
 `gh pr view` resolves the PR for the current branch and exits non-zero when

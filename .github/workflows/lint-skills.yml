@@ -18,6 +18,9 @@ jobs:
       - name: Check frontmatter and links
         run: node .github/scripts/lint-skills.mjs
 
+      - name: Test the pr feedback filter
+        run: bash pr/scripts/feedback.test.sh
+
       - name: Restore the Mermaid parser cache
         uses: actions/cache@v4
         with:
